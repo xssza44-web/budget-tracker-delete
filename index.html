@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete Your Account — Budget Tracker</title>
+<style>
+  :root {
+    --bg: #f7f5f2;
+    --surface: #ffffff;
+    --ink: #2a2a2e;
+    --ink-soft: #6b6b73;
+    --accent: #3b7a57;
+    --accent-soft: #e7f0ea;
+    --border: #e6e3dd;
+    --warn-bg: #fdf3ec;
+    --warn-ink: #9a5b2e;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16161a;
+      --surface: #1f1f24;
+      --ink: #ececf0;
+      --ink-soft: #9a9aa3;
+      --accent: #6bbd92;
+      --accent-soft: #1e2b24;
+      --border: #2c2c33;
+      --warn-bg: #2a1f17;
+      --warn-ink: #d9a878;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 20px;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 48px 0 80px; }
+  .lang-toggle {
+    display: flex; justify-content: flex-end; gap: 4px;
+    margin-bottom: 32px;
+  }
+  .lang-toggle button {
+    font: inherit; font-size: 14px; font-weight: 600;
+    padding: 7px 16px; border-radius: 999px;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--ink-soft); cursor: pointer; transition: all .15s;
+  }
+  .lang-toggle button.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; letter-spacing: .02em;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(28px, 6vw, 38px); font-weight: 700;
+    letter-spacing: -.02em; line-height: 1.2; margin-bottom: 12px;
+  }
+  .lede { font-size: 17px; color: var(--ink-soft); margin-bottom: 40px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px; margin-bottom: 20px;
+  }
+  .card h2 {
+    font-size: 19px; font-weight: 700; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .step-num {
+    flex: none; width: 26px; height: 26px; border-radius: 8px;
+    background: var(--accent); color: #fff;
+    font-size: 14px; font-weight: 700;
+    display: grid; place-items: center;
+  }
+  .card p { color: var(--ink-soft); font-size: 15px; margin-top: 10px; }
+  ol.path { list-style: none; margin: 14px 0 0; counter-reset: s; }
+  ol.path li {
+    position: relative; padding: 8px 0 8px 28px; font-size: 15px;
+    border-bottom: 1px solid var(--border);
+  }
+  ol.path li:last-child { border-bottom: none; }
+  ol.path li::before {
+    content: "→"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .mail {
+    display: inline-block; margin-top: 8px; font-weight: 600;
+    color: var(--accent); text-decoration: none; word-break: break-all;
+  }
+  .mail:hover { text-decoration: underline; }
+  .data-list { list-style: none; margin-top: 14px; }
+  .data-list li {
+    padding: 7px 0; font-size: 15px; color: var(--ink-soft);
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .data-list li::before { content: "•"; color: var(--accent); font-weight: 700; }
+  .keep {
+    background: var(--warn-bg); border-radius: 12px;
+    padding: 16px 18px; margin-top: 16px;
+    font-size: 14px; color: var(--warn-ink);
+  }
+  footer {
+    margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--ink-soft); text-align: center;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  [data-lang] { display: none; }
+  [data-lang].show { display: block; }
+  .data-list[data-lang], ol.path[data-lang] { display: none; }
+  .data-list[data-lang].show, ol.path[data-lang].show { display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="lang-toggle">
+    <button id="btn-en" class="active" onclick="setLang('en')">English</button>
+    <button id="btn-th" onclick="setLang('th')">ไทย</button>
+  </div>
+
+  <!-- ============ ENGLISH ============ -->
+  <div data-lang="en" class="show">
+    <span class="badge">⊘ Account &amp; Data Deletion</span>
+    <h1>Delete your Budget Tracker account</h1>
+    <p class="lede">You're in control of your data. Here's how to permanently delete your account and everything in it, from inside the app or by sending us a request.</p>
+
+    <div class="card">
+      <h2><span class="step-num">1</span> Delete it yourself in the app</h2>
+      <p>The fastest way. The app removes your account and all your data right away.</p>
+      <ol class="path show" data-lang="en">
+        <li>Open Budget Tracker and sign in</li>
+        <li>Go to <strong>Settings → Security</strong></li>
+        <li>Tap <strong>Delete account</strong></li>
+        <li>Type <strong>DELETE</strong> to confirm</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2><span class="step-num">2</span> Or ask us to delete it</h2>
+      <p>If you've already removed the app or can't sign in, email us from the address on your account and we'll delete it for you within 30 days.</p>
+      <a class="mail" href="mailto:xssza44@gmail.com?subject=Delete%20my%20Budget%20Tracker%20account">xssza44@gmail.com</a>
+    </div>
+
+    <div class="card">
+      <h2>What gets deleted</h2>
+      <p>Everything tied to your account is permanently removed:</p>
+      <ul class="data-list show" data-lang="en">
+        <li>Your profile and login (name, email)</li>
+        <li>All transactions, accounts, and categories</li>
+        <li>Budgets, savings goals, and net worth records</li>
+        <li>Loans, installments, memos, and tags</li>
+      </ul>
+      <div class="keep">Deletion is permanent and can't be undone. Image attachments stored only on your device are removed when you uninstall the app.</div>
+    </div>
+  </div>
+
+  <!-- ============ THAI ============ -->
+  <div data-lang="th">
+    <span class="badge">⊘ ลบบัญชีและข้อมูล</span>
+    <h1>ลบบัญชี Budget Tracker ของคุณ</h1>
+    <p class="lede">ข้อมูลของคุณเป็นของคุณ นี่คือวิธีลบบัญชีและข้อมูลทั้งหมดอย่างถาวร ทำได้ทั้งในแอปเองหรือส่งคำขอมาให้เรา</p>
+
+    <div class="card">
+      <h2><span class="step-num">1</span> ลบเองในแอป</h2>
+      <p>วิธีที่เร็วที่สุด แอปจะลบบัญชีและข้อมูลทั้งหมดของคุณทันที</p>
+      <ol class="path" data-lang="th">
+        <li>เปิดแอป Budget Tracker แล้วเข้าสู่ระบบ</li>
+        <li>ไปที่ <strong>ตั้งค่า → ความปลอดภัย</strong></li>
+        <li>แตะ <strong>ลบบัญชีถาวร</strong></li>
+        <li>พิมพ์ <strong>DELETE</strong> เพื่อยืนยัน</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2><span class="step-num">2</span> หรือให้เราลบให้</h2>
+      <p>ถ้าคุณลบแอปไปแล้วหรือเข้าสู่ระบบไม่ได้ ส่งอีเมลจากที่อยู่อีเมลที่ผูกกับบัญชีมาหาเรา เราจะลบให้ภายใน 30 วัน</p>
+      <a class="mail" href="mailto:xssza44@gmail.com?subject=ขอลบบัญชี%20Budget%20Tracker">xssza44@gmail.com</a>
+    </div>
+
+    <div class="card">
+      <h2>ข้อมูลที่จะถูกลบ</h2>
+      <p>ทุกอย่างที่ผูกกับบัญชีของคุณจะถูกลบอย่างถาวร:</p>
+      <ul class="data-list" data-lang="th">
+        <li>โปรไฟล์และข้อมูลเข้าสู่ระบบ (ชื่อ อีเมล)</li>
+        <li>รายการรายรับรายจ่าย บัญชี และหมวดหมู่ทั้งหมด</li>
+        <li>งบประมาณ เป้าหมายการออม และบันทึกความมั่งคั่งสุทธิ</li>
+        <li>หนี้สิน รายการผ่อน บันทึกช่วยจำ และแท็ก</li>
+      </ul>
+      <div class="keep">การลบเป็นการถาวรและกู้คืนไม่ได้ รูปภาพแนบที่เก็บไว้ในเครื่องของคุณจะถูกลบเมื่อถอนการติดตั้งแอป</div>
+    </div>
+  </div>
+
+  <footer>
+    Budget Tracker · <a href="https://xssza44-web.github.io/budget-tracker-privacy/">Privacy Policy</a><br>
+    Last updated: June 2026
+  </footer>
+
+</div>
+
+<script>
+  function setLang(lang) {
+    document.querySelectorAll('[data-lang]').forEach(el => {
+      el.classList.toggle('show', el.getAttribute('data-lang') === lang);
+    });
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-th').classList.toggle('active', lang === 'th');
+    document.documentElement.lang = lang;
+  }
+</script>
+</body>
+</html>
